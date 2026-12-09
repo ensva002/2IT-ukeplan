@@ -20,7 +20,11 @@
 	.header-left {
 	  justify-self: start;
 	}
-
+	
+	.header-right {
+	  justify-self: end;
+	}
+	
 	.week-navigation {
 	  display: flex;
 	  align-items: center;
@@ -79,7 +83,8 @@
     <button id="next" type="button" aria-label="Next week">❯</button>
   </div>
 
-  <div class="header-right"></div>
+  <div class="header-right">
+  	<button id="refresh" type="button">Oppdater</button></div>
 </header>
 
   <iframe id="week-plan" title="Weekly plan"></iframe>
@@ -133,6 +138,13 @@
       selectedDate.setHours(0, 0, 0, 0);
       selectedDate.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7));
       showWeek();
+    });
+
+    document.getElementById("refresh").addEventListener("click", () => {
+      const iframe = document.getElementById("week-plan");
+      const url = new URL(iframe.src);
+      url.searchParams.set("_reload", Date.now());
+      iframe.src = url.href;
     });
     
     showWeek();
